@@ -18,7 +18,8 @@ internal sealed class PluginDefinition : Plugin<PluginDefinition>
         sequence.Run(ResolveReferencesPass.Instance);
 
         sequence = InPhase(BuildPhase.Transforming)
-            .BeforePlugin("nadena.dev.modular-avatar");
+            .BeforePlugin("nadena.dev.modular-avatar")
+            .AfterPlugin("net.nekobako.blend-shape-modifier");
         sequence.Run(GetBuildSettingsPass.Instance);
         sequence.Run(CreateParameterPlanPass.Instance);
         sequence.Run(CanonicalizeComponentsPass.Instance);
